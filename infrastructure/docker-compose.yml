@@ -1,4 +1,3 @@
-version: '3.8'
 services:
   postgres-beautique:
     image: postgres:15
@@ -8,7 +7,7 @@ services:
       POSTGRES_USER: beautique
       POSTGRES_PASSWORD: beautique
     volumes:
-      - 'C:/Users/hope/Documents/repos/spring-cqrs-architectural-pattern/infrastructure/db-beautique:/var/lib/postgresql/data'
+      - beautique-data:/var/lib/postgresql/data
       - './init-beautique-schema.sql:/docker-entrypoint-initdb.d/init-beautique-schema.sql'
     ports:
       - '3334:5432'
@@ -19,3 +18,5 @@ networks:
   beautique-network:
     driver: bridge
 
+volumes:
+  beautique-data:
